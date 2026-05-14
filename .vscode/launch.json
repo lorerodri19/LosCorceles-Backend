@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-CorcelesApplication<corceles>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.loscorceles.corceles.CorcelesApplication",
+            "projectName": "corceles",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
