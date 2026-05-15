@@ -24,11 +24,6 @@ public class UsuarioController {
 
     private final UsuarioService usuarioService;
 
-    @GetMapping
-    public String hola() {
-        return "";
-    }
-
     @PostMapping
     public ResponseEntity<UsuarioDTO> crear(@Valid @RequestBody UsuarioDTO dto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(usuarioService.crear(dto));

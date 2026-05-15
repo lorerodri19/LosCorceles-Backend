@@ -38,28 +38,30 @@ public class SecurityConfig {
      * Configuración principal de seguridad
      */
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-        http
+    http
 
-            // Habilita CORS
-            .cors(Customizer.withDefaults())
+        // Habilita CORS
+        .cors(Customizer.withDefaults())
 
-            // Deshabilita CSRF
-            .csrf(csrf -> csrf.disable())
+        // Deshabilita CSRF
+        .csrf(csrf -> csrf.disable())
 
-            // No usar sesiones
-            .sessionManagement(session ->
-                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            )
+        // No usar sesiones
+        .sessionManagement(session ->
+            session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+        )
 
-            // Permitir TODAS las rutas
-            .authorizeHttpRequests(auth -> auth
-                .anyRequest().permitAll()
-            );
+        // 🔐 REGLAS DE SEGURIDAD POR ROL
+        .authorizeHttpRequests(auth -> auth
+            .requestMatchers("/admin/**").hasRole("ADMIN")
+            .requestMatchers("/empleado/**").hasAnyRole("EMPLEADO", "ADMIN")
+            .anyRequest().authenticated()
+        );
 
-        return http.build();
-    }
+    return http.build();
+}
 
     /**
      * Configuración global de CORS
